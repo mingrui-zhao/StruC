@@ -703,10 +703,13 @@ function play() {
   }
   S.playing=true;S.atRest=false;playbackCue();
   const token=++playbackToken,start=performance.now();
-  function frame(now) {
+  function frame() {
     if (!S.playing||token!==playbackToken) return;
     const total=animationDuration();
-    let seconds=(now-start)/1000;
+    // Read the clock here rather than trusting the rAF timestamp: inside an
+    // embedded iframe that timestamp can lag performance.now() by seconds,
+    // which made elapsed time negative and froze playback at frame 0.
+    let seconds=Math.max(0,(performance.now()-start)/1000);
     if (S.animation.loop) seconds%=total;
     setTime(seconds/total);
     if (!S.animation.loop && seconds>=total) { stop();return; }
