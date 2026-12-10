@@ -10,8 +10,12 @@ animationButtons.forEach(button=>button.addEventListener('click',()=>{paused=!pa
 const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);showAnimation(e.target);}},{rootMargin:'100px'});
 animated.forEach(x=>observer.observe(x));updateToggle();
 // Keep one narrated video playing at a time.
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause();})));
-document.querySelectorAll('video').forEach(v=>v.addEventListener('ended',()=>v.load()));
+// The muted overview loops like a GIF and is left out of this.
+const narrated=[...document.querySelectorAll('video:not([data-loop])')];
+const loops=[...document.querySelectorAll('video[data-loop]')];
+narrated.forEach(v=>v.addEventListener('play',()=>narrated.forEach(other=>{if(other!==v)other.pause();})));
+narrated.forEach(v=>v.addEventListener('ended',()=>v.load()));
+loops.forEach(v=>{v.muted=true;if(reduced){v.removeAttribute('autoplay');v.controls=true;v.pause();}});
 const studio=document.getElementById('studio');
 window.addEventListener('message',event=>{if(event.source===studio.contentWindow&&event.data?.type==='studio-height'){const h=Number(event.data.height);if(Number.isFinite(h)&&h>=400&&h<=3500&&Math.abs(studio.height-h)>2)studio.height=Math.ceil(h)+2;}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){document.querySelectorAll('video').forEach(v=>v.pause());animated.forEach(x=>x.src=x.dataset.poster);}else animated.forEach(showAnimation);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){document.querySelectorAll('video').forEach(v=>v.pause());animated.forEach(x=>x.src=x.dataset.poster);}else{animated.forEach(showAnimation);if(!reduced)loops.forEach(v=>v.play().catch(()=>{}));}});
