@@ -10,19 +10,19 @@
 <meta name="referrer" content="no-referrer">
 <title>StruC: Structured SVG Generation via Contour Latent Flow</title>
 <link rel="icon" href="assets/wordmark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20261210">
-<script src="assets/site.js?v=20261210" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261211">
+<script src="assets/site.js?v=20261211" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="#top" aria-label="StruC home"><img src="assets/wordmark.svg" alt="StruC" width="104" height="48"></a><nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#applications">Applications</a><a class="nav-demo" href="#interactive">Try editing <span aria-hidden="true">↗</span></a></nav></header>
+<header class="site-header"><a class="brand" href="#top" aria-label="StruC home"><img src="assets/wordmark.svg" alt="StruC" width="104" height="48"></a><nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#bibtex">BibTeX</a><a class="nav-demo" href="#interactive">Try editing <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main">
 <section class="hero" id="top">
 
 <img class="hero-wordmark" src="assets/wordmark.svg" alt="StruC" width="260" height="120">
 <h1>Structured SVG Generation<br>via Contour Latent Flow</h1>
 <div class="authors"><p class="author-names"><span><a href="https://mingrui-zhao.github.io/" target="_blank" rel="noopener">Mingrui Zhao</a><sup>1,*</sup></span><span><a href="https://www.linkedin.com/in/pengkai-zhu-5816b5193/" target="_blank" rel="noopener">Pengkai Zhu</a><sup>2</sup></span><span><a href="https://www.linkedin.com/in/sunil-hadap-0562211/" target="_blank" rel="noopener">Sunil Hadap</a><sup>2</sup></span><span><a href="https://sites.google.com/view/seungbaebang/home" target="_blank" rel="noopener">Seungbae Bang</a><sup>2</sup></span></p><p class="affiliations"><span><sup>1</sup>Simon Fraser University</span><span><sup>2</sup>Amazon</span></p><p class="author-note"><sup>*</sup>Work done during an internship at Amazon</p></div>
-<div class="paper-links"><span class="button compact is-pending" aria-disabled="true">arXiv <small>coming soon</small></span><span class="button compact is-pending" aria-disabled="true">Code <small>pending approval</small></span><span class="button compact is-pending" aria-disabled="true">BibTeX <small>with arXiv release</small></span></div>
+<div class="paper-links"><a class="button compact" href="https://arxiv.org/abs/2612.15910" target="_blank" rel="noopener">arXiv</a><span class="button compact is-pending" aria-disabled="true">Code <small>pending approval</small></span><a class="button compact" href="#bibtex">BibTeX</a></div>
 <div class="tldr"><span>TL;DR</span><p>StruC generates editable SVGs from images, learning <strong>layers, contour geometry, and appearance</strong> in a shared spatial representation.</p></div>
 <div class="hero-actions"><a class="button primary" href="#overview">Watch the overview <span aria-hidden="true">↓</span></a><a class="button" href="#interactive">Explore the layers <span aria-hidden="true">↗</span></a></div>
 </section>
@@ -61,11 +61,23 @@
 <div class="text-grid"><article class="text-card"><div class="text-pair"><div><img class="text-result" src="assets/text/storm-cloud.svg" alt="Generated storm cloud SVG" loading="lazy"><span>SVG</span></div><div><div class="text-layers" aria-label="Separated predicted layers"><img src="assets/text/storm-cloud-layer-0.svg" alt="" loading="lazy" style="--depth:0;--total:4"><img src="assets/text/storm-cloud-layer-1.svg" alt="" loading="lazy" style="--depth:1;--total:4"><img src="assets/text/storm-cloud-layer-2.svg" alt="" loading="lazy" style="--depth:2;--total:4"><img src="assets/text/storm-cloud-layer-3.svg" alt="" loading="lazy" style="--depth:3;--total:4"></div><span>Layers</span></div></div><p>“a blue cloud with golden lightning”</p></article><article class="text-card"><div class="text-pair"><div><img class="text-result" src="assets/text/avocado.svg" alt="Generated avocado SVG" loading="lazy"><span>SVG</span></div><div><div class="text-layers" aria-label="Separated predicted layers"><img src="assets/text/avocado-layer-0.svg" alt="" loading="lazy" style="--depth:0;--total:5"><img src="assets/text/avocado-layer-1.svg" alt="" loading="lazy" style="--depth:1;--total:5"><img src="assets/text/avocado-layer-2.svg" alt="" loading="lazy" style="--depth:2;--total:5"><img src="assets/text/avocado-layer-3.svg" alt="" loading="lazy" style="--depth:3;--total:5"><img src="assets/text/avocado-layer-4.svg" alt="" loading="lazy" style="--depth:4;--total:5"></div><span>Layers</span></div></div><p>“an avocado half”</p></article><article class="text-card"><div class="text-pair"><div><img class="text-result" src="assets/text/pear.svg" alt="Generated pear SVG" loading="lazy"><span>SVG</span></div><div><div class="text-layers" aria-label="Separated predicted layers"><img src="assets/text/pear-layer-0.svg" alt="" loading="lazy" style="--depth:0;--total:4"><img src="assets/text/pear-layer-1.svg" alt="" loading="lazy" style="--depth:1;--total:4"><img src="assets/text/pear-layer-2.svg" alt="" loading="lazy" style="--depth:2;--total:4"><img src="assets/text/pear-layer-3.svg" alt="" loading="lazy" style="--depth:3;--total:4"></div><span>Layers</span></div></div><p>“a golden pear with one green leaf”</p></article><article class="text-card"><div class="text-pair"><div><img class="text-result" src="assets/text/headphones.svg" alt="Generated headphones SVG" loading="lazy"><span>SVG</span></div><div><div class="text-layers" aria-label="Separated predicted layers"><img src="assets/text/headphones-layer-0.svg" alt="" loading="lazy" style="--depth:0;--total:3"><img src="assets/text/headphones-layer-1.svg" alt="" loading="lazy" style="--depth:1;--total:3"><img src="assets/text/headphones-layer-2.svg" alt="" loading="lazy" style="--depth:2;--total:3"></div><span>Layers</span></div></div><p>“dark green headphones”</p></article></div>
 </section>
 <section class="section interactive-section" id="interactive">
-<div class="section-heading"><div><h2>Layer Studio</h2></div><a href="assets/studio/index.html?v=20261210" target="_blank" rel="noopener" class="button compact">Open editor <span aria-hidden="true">↗</span></a></div>
+<div class="section-heading"><div><h2>Layer Studio</h2></div><a href="assets/studio/index.html?v=20261211" target="_blank" rel="noopener" class="button compact">Open editor <span aria-hidden="true">↗</span></a></div>
 <p class="section-lead">Edit and animate SVGs generated by StruC from images.</p>
 
-<iframe id="studio" src="assets/studio/index.html?v=20261210" title="Interactive SVG Layer Studio" loading="lazy" height="990"></iframe>
+<iframe id="studio" src="assets/studio/index.html?v=20261211" title="Interactive SVG Layer Studio" loading="lazy" height="990"></iframe>
 
+</section>
+<section class="section" id="bibtex">
+<div class="section-heading"><div><h2>BibTeX</h2></div><button class="button compact" type="button" data-copy-bibtex>Copy</button></div>
+<pre class="bibtex"><code id="bibtexCode">@misc{zhao2026strucstructuredsvggeneration,
+  title         = {StruC: Structured SVG Generation via Contour Latent Flow},
+  author        = {Mingrui Zhao and Pengkai Zhu and Sunil Hadap and Seungbae Bang},
+  year          = {2026},
+  eprint        = {2612.15910},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.15910}
+}</code></pre>
 </section>
 </main>
 <footer class="site-footer"><p>&copy; 2026 Mingrui Zhao, Pengkai Zhu, Sunil Hadap, Seungbae Bang</p></footer>
